@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>God’s Plan from Beginning to End</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+
+  :root{
+    --green-deep:#3f6b52;
+    --green-mid:#6e9c7e;
+    --green-soft:#d8e8da;
+    --green-paper:#eef5ec;
+    --green-paper2:#e3efe0;
+    --rose-bg:#f7e3e7;
+    --rose-border:#e6b9c4;
+    --rose-deep:#b56678;
+    --char-bg:#eef3e8;
+    --char-border:#bcd2b0;
+    --char-deep:#4f7a54;
+    --ink:#33403a;
+    --ink-soft:#5c6b62;
+    --gold:#b89b54;
+    --shadow:rgba(63,107,82,.12);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Spectral',Georgia,serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, var(--green-paper2), transparent),
+      linear-gradient(160deg,#f3f8f1 0%, #eaf3e8 100%);
+    line-height:1.7;
+    font-weight:400;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- Layout ---------- */
+  .wrap{display:flex;min-height:100vh;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:320px;
+    flex:0 0 320px;
+    position:sticky;
+    top:0;
+    align-self:flex-start;
+    height:100vh;
+    overflow-y:auto;
+    background:linear-gradient(180deg,var(--green-deep),#365b46);
+    color:#eaf3ea;
+    padding:0;
+    box-shadow:4px 0 24px var(--shadow);
+  }
+  .side-head{
+    padding:30px 26px 22px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    position:sticky;top:0;
+    background:linear-gradient(180deg,var(--green-deep),#3a6149);
+    z-index:2;
+  }
+  .side-church{
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:#bcd9c2;
+    margin-bottom:10px;
+  }
+  .side-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;
+    font-weight:600;
+    line-height:1.25;
+    margin:0 0 4px;
+    color:#fff;
+  }
+  .side-sub{
+    font-size:.82rem;
+    color:#c9e0cd;
+    font-style:italic;
+    line-height:1.4;
+  }
+  .side-nav-label{
+    padding:18px 26px 8px;
+    font-family:'Cormorant Garamond',serif;
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-size:.68rem;
+    color:#a9cdb0;
+  }
+  nav ul{list-style:none;margin:0;padding:0 14px 24px;}
+  nav li{margin:1px 0;}
+  nav a{
+    display:flex;align-items:baseline;gap:12px;
+    padding:9px 12px;border-radius:9px;
+    transition:background .25s,transform .25s;
+    color:#dcebdd;
+  }
+  nav a:hover{background:rgba(255,255,255,.10);transform:translateX(3px);}
+  nav a.active{
+    background:rgba(255,255,255,.16);
+    color:#fff;
+  }
+  nav a.active .nav-num{background:var(--gold);color:#3a2f12;border-color:var(--gold);}
+  .nav-num{
+    flex:0 0 auto;
+    width:25px;height:25px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;font-weight:600;font-size:.82rem;
+    border:1px solid rgba(255,255,255,.32);
+    color:#cfe6d3;
+  }
+  .nav-text{font-size:.86rem;line-height:1.3;}
+
+  .side-foot{padding:6px 26px 30px;}
+  .side-foot a{
+    display:inline-block;margin-top:8px;
+    font-size:.8rem;letter-spacing:.06em;
+    border-bottom:1px solid rgba(255,255,255,.3);
+    padding-bottom:1px;color:#d6ead8;
+  }
+  .side-foot a:hover{color:#fff;border-color:#fff;}
+  .side-foot .sep{color:rgba(255,255,255,.3);margin:0 8px;}
+
+  /* ---------- Content ---------- */
+  .content{
+    flex:1 1 auto;
+    max-width:820px;
+    margin:0 auto;
+    padding:64px 64px 120px;
+  }
+
+  .doc-hero{margin-bottom:54px;}
+  .hero-church{
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:.34em;text-transform:uppercase;
+    font-size:.78rem;color:var(--green-mid);margin-bottom:18px;
+  }
+  .hero-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:3.3rem;line-height:1.05;font-weight:600;
+    color:var(--green-deep);margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .hero-sub{
+    font-size:1.18rem;font-style:italic;color:var(--ink-soft);
+    font-weight:300;margin:0;
+  }
+  .hero-rule{
+    width:72px;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--gold),transparent);
+    margin:26px 0 0;
+  }
+
+  .intro-card{
+    background:rgba(255,255,255,.6);
+    border:1px solid var(--green-soft);
+    border-left:4px solid var(--green-mid);
+    border-radius:12px;
+    padding:24px 28px;
+    margin-bottom:22px;
+    box-shadow:0 6px 20px var(--shadow);
+  }
+  .intro-card h3, .note-card h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.3rem;color:var(--green-deep);
+    margin:0 0 8px;font-weight:600;
+  }
+  .intro-card p, .note-card p{margin:0;color:var(--ink-soft);}
+  .note-card{
+    background:var(--green-paper);
+    border:1px dashed var(--char-border);
+    border-radius:12px;padding:18px 24px;margin-bottom:8px;
+  }
+  .note-card p{font-size:.94rem;}
+
+  /* ---------- Step ---------- */
+  .step{
+    padding:46px 0 8px;
+    border-top:1px solid var(--green-soft);
+    scroll-margin-top:24px;
+  }
+  .step:first-of-type{border-top:none;}
+  .step-head{display:flex;align-items:baseline;gap:18px;margin-bottom:20px;}
+  .step-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.6rem;font-weight:600;
+    color:var(--green-soft);
+    line-height:1;flex:0 0 auto;
+    -webkit-text-stroke:1px var(--green-mid);
+  }
+  .step-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.95rem;font-weight:600;line-height:1.12;
+    color:var(--green-deep);margin:0;
+  }
+  .story{font-size:1.08rem;margin:0 0 22px;color:var(--ink);}
+
+  .box-label{
+    display:inline-block;
+    font-family:'Cormorant Garamond',serif;
+    text-transform:uppercase;letter-spacing:.16em;
+    font-size:.74rem;font-weight:600;margin-bottom:6px;
+  }
+
+  /* Rosa: cómo refleja a Cristo */
+  .christ-box{
+    background:var(--rose-bg);
+    border:1px solid var(--rose-border);
+    border-radius:13px;
+    padding:18px 24px;margin:0 0 16px;
+    box-shadow:0 4px 16px rgba(181,102,120,.10);
+  }
+  .christ-box .box-label{color:var(--rose-deep);}
+  .christ-box p{margin:0;color:#5a3540;}
+
+  /* Verde: personajes */
+  .char-box{
+    background:var(--char-bg);
+    border:1px solid var(--char-border);
+    border-radius:13px;
+    padding:18px 24px;margin:0 0 16px;
+    box-shadow:0 4px 16px var(--shadow);
+  }
+  .char-box .box-label{color:var(--char-deep);}
+  .char-box p{margin:0;color:#3d5740;}
+  .char-box em, .story em, .christ-box em{font-style:italic;}
+  .char-box em{font-weight:500;color:var(--green-deep);font-style:normal;}
+
+  .refs{
+    font-size:.96rem;color:var(--ink-soft);margin:4px 0 0;
+    padding-left:14px;border-left:2px solid var(--gold);
+  }
+  .refs-label{
+    font-family:'Cormorant Garamond',serif;
+    text-transform:uppercase;letter-spacing:.12em;
+    font-size:.72rem;color:var(--gold);font-style:normal;
+  }
+  .refs em{font-style:italic;color:var(--green-deep);}
+
+  .closing{
+    margin-top:64px;padding-top:34px;
+    border-top:1px solid var(--green-soft);
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;font-style:italic;
+    color:var(--green-deep);
+  }
+
+  .back-top{
+    position:fixed;right:26px;bottom:26px;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--green-deep);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px var(--shadow);
+    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+    font-size:1.1rem;cursor:pointer;border:none;
+  }
+  .back-top.show{opacity:1;pointer-events:auto;}
+  .back-top:hover{transform:translateY(-3px);}
+
+  /* Mobile menu toggle */
+  .menu-btn{
+    display:none;
+    position:fixed;top:14px;left:14px;z-index:40;
+    background:var(--green-deep);color:#fff;border:none;
+    width:46px;height:46px;border-radius:11px;
+    font-size:1.3rem;cursor:pointer;box-shadow:0 4px 14px var(--shadow);
+  }
+  .overlay{display:none;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .content{padding:48px 40px 100px;}
+    .hero-title{font-size:2.6rem;}
+  }
+  @media (max-width:760px){
+    .menu-btn{display:flex;align-items:center;justify-content:center;}
+    .sidebar{
+      position:fixed;top:0;left:0;z-index:50;
+      transform:translateX(-100%);transition:transform .32s ease;
+      width:300px;flex-basis:300px;
+    }
+    .sidebar.open{transform:translateX(0);}
+    .overlay.show{
+      display:block;position:fixed;inset:0;z-index:45;
+      background:rgba(40,60,48,.45);
+    }
+    .content{padding:74px 22px 90px;max-width:100%;}
+    .hero-title{font-size:2.15rem;}
+    .step-title{font-size:1.55rem;}
+    .step-num{font-size:2rem;}
+    .christ-box,.char-box{padding:16px 18px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<div class="overlay" id="overlay"></div>
+
+<div class="wrap">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <div class="side-title">God’s Plan from Beginning to End</div>
+      <div class="side-sub">A 20-step journey through the story of the Bible</div>
+    </div>
+    <div class="side-nav-label">The 20 steps</div>
+    <nav>
+      <ul>
+        <li><a href="#paso-1" data-step="1"><span class="nav-num">1</span><span class="nav-text">In the beginning: a good world</span></a></li>
+        <li><a href="#paso-2" data-step="2"><span class="nav-num">2</span><span class="nav-text">The fracture: sin enters the world</span></a></li>
+        <li><a href="#paso-3" data-step="3"><span class="nav-num">3</span><span class="nav-text">The promise takes shape: the call of Abraham</span></a></li>
+        <li><a href="#paso-4" data-step="4"><span class="nav-num">4</span><span class="nav-text">A family kept by grace</span></a></li>
+        <li><a href="#paso-5" data-step="5"><span class="nav-num">5</span><span class="nav-text">The rescue: the Passover and the Exodus</span></a></li>
+        <li><a href="#paso-6" data-step="6"><span class="nav-num">6</span><span class="nav-text">The covenant at Sinai: how to live with a holy God</span></a></li>
+        <li><a href="#paso-7" data-step="7"><span class="nav-num">7</span><span class="nav-text">The need for atonement</span></a></li>
+        <li><a href="#paso-8" data-step="8"><span class="nav-num">8</span><span class="nav-text">The promised land and the judges</span></a></li>
+        <li><a href="#paso-9" data-step="9"><span class="nav-num">9</span><span class="nav-text">The covenant with David: a throne forever</span></a></li>
+        <li><a href="#paso-10" data-step="10"><span class="nav-num">10</span><span class="nav-text">The glory and the crack: the temple and the divided kingdom</span></a></li>
+        <li><a href="#paso-11" data-step="11"><span class="nav-num">11</span><span class="nav-text">The voices of the prophets</span></a></li>
+        <li><a href="#paso-12" data-step="12"><span class="nav-num">12</span><span class="nav-text">A new covenant promised</span></a></li>
+        <li><a href="#paso-13" data-step="13"><span class="nav-num">13</span><span class="nav-text">The exile, the return, and the long silence</span></a></li>
+        <li><a href="#paso-14" data-step="14"><span class="nav-num">14</span><span class="nav-text">The King arrives: God with us</span></a></li>
+        <li><a href="#paso-15" data-step="15"><span class="nav-num">15</span><span class="nav-text">The kingdom in person: the life of Jesus</span></a></li>
+        <li><a href="#paso-16" data-step="16"><span class="nav-num">16</span><span class="nav-text">The Last Supper: the new covenant fulfilled</span></a></li>
+        <li><a href="#paso-17" data-step="17"><span class="nav-num">17</span><span class="nav-text">The cross and the empty tomb: the heart of the gospel</span></a></li>
+        <li><a href="#paso-18" data-step="18"><span class="nav-num">18</span><span class="nav-text">The mission: the gospel to the nations</span></a></li>
+        <li><a href="#paso-19" data-step="19"><span class="nav-num">19</span><span class="nav-text">The life of God’s people while they wait</span></a></li>
+        <li><a href="#paso-20" data-step="20"><span class="nav-num">20</span><span class="nav-text">The victory: all things made new</span></a></li>
+      </ul>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html">Home</a>
+      <span class="sep">·</span>
+      <a href="tour_es.html">Español</a>
+    </div>
+  </aside>
+
+  <main class="content" id="content">
+    <div class="doc-hero">
+      <h1 class="hero-title">God’s Plan from Beginning to End</h1>
+      <p class="hero-sub">A 20-step journey through the story of the Bible</p>
+      <div class="hero-rule"></div>
+    </div>
+
+    <div class="intro-card">
+      <h3>Before you begin</h3>
+      <p>This journey walks you through the whole story of the Bible in 20 steps, from creation to the final victory. Each step connects to the next: one single story God has been telling from beginning to end. In each step you’ll find the narrative, how it reflects Christ, the characters who foreshadow him, and the Scripture references.</p>
+    </div>
+    <div class="note-card">
+      <h3>About the characters</h3>
+      <p>Figures marked with (NT) are pointed to explicitly as reflections of Christ in the New Testament itself. The others are legitimate and ancient analogies, but interpretive: they help us see the character of Christ without Scripture directly calling them “types.”</p>
+    </div>
+
+
+      <article class="step" id="paso-1">
+        <header class="step-head">
+          <span class="step-num">01</span>
+          <h2 class="step-title">In the beginning: a good world</h2>
+        </header>
+        <p class="story">God creates the heavens and the earth, and it is all good. He forms humanity in his own image and places them in a garden, not as slaves but as children, to live in relationship with him. The story doesn’t open with chaos or fear, but with order, blessing, and nearness: God dwelling with his people. Hold on to that picture, because it is what the whole story will return to in the end.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>All things were created through him and for him; Christ is the Word by whom the world came to be. The first Adam was set over a good world and lost it; Christ comes as the “last Adam” to win back what was lost. The image of God we were made in is seen in full in Jesus, the image of the invisible God.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Adam</em> (NT), head of humanity, anticipates by contrast the “last Adam”: where the first one fell, Christ obeys and represents us.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Genesis 1–2.</em></p>
+      </article>
+
+      <article class="step" id="paso-2">
+        <header class="step-head">
+          <span class="step-num">02</span>
+          <h2 class="step-title">The fracture: sin enters the world</h2>
+        </header>
+        <p class="story">But humanity does not trust its Creator. They listen to the voice of the serpent, disobey, and everything breaks: the relationship with God, between people, and with creation itself. Yet in the middle of the curse, God speaks the first promise of rescue: an offspring of the woman will crush the serpent’s head. From that moment on, the whole Bible is the story of how God keeps that promise.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Here is the first promise of the gospel. The “offspring of the woman” who would crush the serpent’s head is Jesus; on the cross he trampled death and the evil one, taking the strike to his own heel.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Abel</em> (NT), the righteous one whose innocent blood was shed, foreshadows Christ, whose blood “speaks a better word,” pleading for forgiveness instead of vengeance.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Genesis 3–4 (especially 3:15).</em></p>
+      </article>
+
+      <article class="step" id="paso-3">
+        <header class="step-head">
+          <span class="step-num">03</span>
+          <h2 class="step-title">The promise takes shape: the call of Abraham</h2>
+        </header>
+        <p class="story">Humanity sinks deeper into pride and violence, until it is scattered at Babel. Then God chooses one man, Abraham, and makes a covenant with him: from him will come a nation, a land, and through his offspring all the families of the earth will be blessed. Here God narrows his plan: he will rescue the whole world through one family. The promised rescuer will come from this line.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>The promise that all the families of the earth would be blessed is fulfilled in Jesus, the offspring of Abraham. Where Babel scattered the peoples through pride, Christ gathers them through grace. Abraham’s faith is the very same path by which we are saved.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Melchizedek</em> (NT), king and priest who blesses Abraham, foreshadows Christ, our eternal King-Priest. <em>Noah</em>, through whom God rescues a family through judgment, anticipates the Savior who delivers us from the final judgment. The <em>angel of the Lord</em>, who appears throughout the Old Testament (to Abraham, to Jacob, to Moses at the bush), is seen by many as the pre-incarnate Christ, God making himself present and visible.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Genesis 6–9; 11:1-8 (Noah and Babel); Genesis 12:1-8; 14:18-20; 15–16; 18:1-15 (the covenant with Abraham and Melchizedek).</em></p>
+      </article>
+
+      <article class="step" id="paso-4">
+        <header class="step-head">
+          <span class="step-num">04</span>
+          <h2 class="step-title">A family kept by grace</h2>
+        </header>
+        <p class="story">The promise passes through Isaac, Jacob, and Joseph: flawed, scheming, broken men. And yet God upholds his covenant, not because of their merit but because of his faithfulness. What others mean for evil, God turns to good. The family survives the famine and ends up in Egypt, where it will grow into a nation.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Isaac, the beloved son carried up the mountain to be sacrificed and then given back, foreshadows the Father who would indeed give up his own Son. Joseph, betrayed by his own and later exalted to save them, is a living portrait of Jesus.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Isaac</em>, the beloved son offered on the mountain, anticipates the Son given by the Father. <em>Joseph</em>, sold by his brothers, unjustly humiliated, and then exalted to save from death the very ones who rejected him, is one of the clearest reflections of Christ in the whole Old Testament.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Genesis 21–22 (Isaac); 25:19-34; 27–30:1-24; 32:22-31 (Jacob); 37; 39–41 (Joseph); 42–47 (the family reunited); Job 1–2; 42.</em></p>
+      </article>
+
+      <article class="step" id="paso-5">
+        <header class="step-head">
+          <span class="step-num">05</span>
+          <h2 class="step-title">The rescue: the Passover and the Exodus</h2>
+        </header>
+        <p class="story">The people fall into slavery, and God raises up Moses. By the blood of a lamb, death passes over the houses of Israel, and God parts the sea to bring them out of Egypt. This rescue, the blood that covers and the people who are freed, becomes the pattern of all redemption. Remember it well: one day the gospel will say that Christ is our Lamb.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Jesus is the Lamb of God who takes away the sin of the world. His blood causes judgment to pass over us. As Moses brought the people out of Egypt, Christ brings us out of slavery to sin in a greater Exodus.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p>The <em>Passover lamb</em> (NT), whose blood delivers from death, is called directly “Christ, our Passover.” <em>Moses</em> (NT), deliverer, mediator, and prophet, foreshadows Jesus, the ultimate Prophet and Mediator; and as the intercessor who asks God to blot him out of the book to save the people, he reflects the One who truly gave himself for us.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Exodus 1 (slavery); 2–4 (Moses); 11–12; 13:17-14 (the Passover and the sea); 32:30-32 (Moses intercedes).</em></p>
+      </article>
+
+      <article class="step" id="paso-6">
+        <header class="step-head">
+          <span class="step-num">06</span>
+          <h2 class="step-title">The covenant at Sinai: how to live with a holy God</h2>
+        </header>
+        <p class="story">Freed from captivity, the people meet God at Mount Sinai. There they receive the Law, the Ten Commandments, which define what life with a holy God looks like. The Mosaic covenant is not an arbitrary burden: it is the shape of a people who belong to God. But it will soon become clear that the human heart cannot keep it.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>The Law shows us how far short we fall. Jesus is the only one who kept it perfectly, in our place, and offers his obedience as a gift to those who trust him. The Law leads us to Christ as our only hope.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Moses as mediator of the covenant</em> (NT) goes up the mountain to intercede for a guilty people, anticipating Christ, the mediator of a better covenant in his own blood.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Exodus 19–20; 24.</em></p>
+      </article>
+
+      <article class="step" id="paso-7">
+        <header class="step-head">
+          <span class="step-num">07</span>
+          <h2 class="step-title">The need for atonement</h2>
+        </header>
+        <p class="story">God designs a tabernacle so he can dwell among sinners, and a system of sacrifices to deal with sin. The Day of Atonement teaches it plainly: sin costs blood. All this shed blood is not the end, but a shadow, a question awaiting an answer. Will there one day be a final sacrifice? The whole system points forward, toward the cross.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Every sacrifice pointed to the real sacrifice. Jesus is both the perfect priest and the perfect lamb: he entered once, with his own blood, and accomplished what the blood of animals never could. The tabernacle, where God dwelt among his people, anticipates Jesus, who dwelt among us.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Aaron, the high priest</em> (NT), who enters the Most Holy Place to present the blood for the people, is a shadow of the Great High Priest who offers himself once for all.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Exodus 25–27; Leviticus 16 (the Day of Atonement).</em></p>
+      </article>
+
+      <article class="step" id="paso-8">
+        <header class="step-head">
+          <span class="step-num">08</span>
+          <h2 class="step-title">The promised land and the judges</h2>
+        </header>
+        <p class="story">Under Joshua, the people enter the land. But the conquest is left incomplete, and a distressing cycle begins: sin, suffering, crying out, rescue… and sin again. The judges save temporarily, but the problem runs deeper than any human leader can solve. The people need more than a passing deliverer. They need a king, and in the end, a perfect King.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Joshua (the Hebrew form of “Jesus”) brings the people into the rest of the promised land, but that rest was incomplete; Jesus brings us into true and eternal rest. Every judge who rescues for a time awakens the longing for a final Deliverer.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p>The <em>bronze serpent</em> (NT), lifted up so that everyone who looks may live, is applied by Jesus himself to his crucifixion. <em>Joshua</em>, who shares the name of Jesus and leads the people into their inheritance, anticipates the One who brings us into eternal rest. <em>Deborah</em>, judge and deliverer in a dark time, reflects Christ as the leader who saves and restores. <em>Samson</em>, who in his death, with arms outstretched, defeats more enemies than in all his life, anticipates the victory Christ wins through his own death. <em>Ruth</em> and <em>Boaz</em>, the kinsman-redeemer who pays the price to rescue the foreigner, together foreshadow Christ, our Redeemer.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Numbers 21:4-9 (the bronze serpent); 1; 11–14; Deuteronomy 1–31; Joshua 1–19; Judges 3; 4–5 (Deborah); 6–7; 13–16 (Samson); Ruth 1–4; 1 Samuel 1–4.</em></p>
+      </article>
+
+      <article class="step" id="paso-9">
+        <header class="step-head">
+          <span class="step-num">09</span>
+          <h2 class="step-title">The covenant with David: a throne forever</h2>
+        </header>
+        <p class="story">God chooses David, a man after his own heart, and makes him an astonishing promise: from his line will come a King whose throne will last forever. Here the promise narrows even further: the rescuer will be a descendant of David. And yet even the best king sins; David himself falls. The promise of an eternal throne cannot be fulfilled in an ordinary man.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>The promise of an eternal throne can only be fulfilled in someone who lives forever: Jesus, the Son of David, the King whose kingdom will have no end. David’s own fall makes clear that not even the best human king is enough; a sinless King was needed.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>David</em>, the anointed shepherd who defeats the giant and becomes king, foreshadows the true Good Shepherd and anointed King who defeats our greatest enemy. <em>Jonathan</em>, who strips off his robe and his right to the throne out of love for David, reflects the love that gives itself and lays itself down. <em>Samuel</em>, the faithful prophet and priest who anoints the king, reflects Christ in his faithfulness to point to the Anointed One.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>1 Samuel 8–10 (Saul); 15–20 (David, Goliath, and Jonathan); 2 Samuel 7; 11–12 (the Davidic covenant and the fall); Psalms 1; 8; 16; 27; 51; 63; 84; 139.</em></p>
+      </article>
+
+      <article class="step" id="paso-10">
+        <header class="step-head">
+          <span class="step-num">10</span>
+          <h2 class="step-title">The glory and the crack: the temple and the divided kingdom</h2>
+        </header>
+        <p class="story">Solomon builds a glorious temple, and God’s presence among his people reaches its highest point. But his heart turns toward idols, and after him the kingdom splits in two. Wisdom itself falls to idolatry. A long and painful decline begins: the promised people drift away from the God who rescued them.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>The temple was the place where God dwelt with his people. Jesus called himself the temple: in him, God and man truly meet. Solomon’s wisdom, which in the end failed, points to Christ, in whom all the treasures of wisdom are hidden, a wisdom that never falls.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Solomon</em>, the king of peace and wisdom who builds the house of God, foreshadows the true King of peace and the Wisdom of God in the flesh, who builds an eternal temple: his people.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>1 Kings 2–3; 6; 8–11 (Solomon and the temple); Ecclesiastes 1; 3; 12:9-14; Proverbs 10; 1 Kings 12; 14:21-31 (the divided kingdom).</em></p>
+      </article>
+
+      <article class="step" id="paso-11">
+        <header class="step-head">
+          <span class="step-num">11</span>
+          <h2 class="step-title">The voices of the prophets</h2>
+        </header>
+        <p class="story">As the kingdom crumbles, God sends prophets. They confront idolatry and injustice, announce judgment, but also keep a flame of hope. Among them all, Isaiah offers the clearest glimpse: a child will come who is Mighty God, and a Suffering Servant who will bear the sin of many. For the first time, the face of the promised rescuer becomes visible: he will save by suffering in his people’s place.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Isaiah 53 is like standing at the foot of the cross centuries beforehand: the Servant wounded for our rebellions, silent as a lamb. Every prophet who cries “return to God” prepares the way for the One who makes the return possible, carrying the very sin that separated us.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Jonah</em> (NT), three days in the belly of the fish before coming out alive, is the sign Jesus himself applied to his death and resurrection. <em>Elijah</em>, who confronts idolatry and restores hearts, anticipates the prophetic ministry of Christ. <em>Elisha</em>, who multiplies bread, cleanses the leper, and raises the child, directly foreshadows the miracles of Jesus. <em>Hosea</em>, who marries an unfaithful wife and redeems her at a price, is a vivid reflection of Christ’s love for his adulterous people.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>1 Kings 18–19; 2 Kings 2–4 (Elijah and Elisha); Jonah 1–4; Amos 5–6; Joel 2; Hosea 1–4; 2 Kings 17; 2 Chronicles 14–16; 32; 34; Isaiah 3; 8–9; 13; 53; Nahum 1; Habakkuk 1–2; Zephaniah 1.</em></p>
+      </article>
+
+      <article class="step" id="paso-12">
+        <header class="step-head">
+          <span class="step-num">12</span>
+          <h2 class="step-title">A new covenant promised</h2>
+        </header>
+        <p class="story">The people will not listen. Judgment falls: Jerusalem is destroyed, the temple razed, the people carried into exile. It is the lowest point of the story. And right there, in the darkness, God promises something new through Jeremiah: a new covenant, where his law will not be carved in stone but written on the heart. The problem of the human heart will, at last, have a solution.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>This new covenant is exactly the one Jesus inaugurated on the night of the Last Supper: this cup is the new covenant in my blood. What the Law carved in stone could not accomplish, Christ does by giving us a new heart and his Spirit.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Jeremiah</em>, the “weeping prophet” who suffers with his people while announcing hope, reflects Christ, who wept over Jerusalem and bore the sorrow of his own.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Jeremiah 7; 11; 25; 31:31-34 (the new covenant); 2 Chronicles 36; Jeremiah 52; Ezekiel 11; 16:1-42; 20; Lamentations 1.</em></p>
+      </article>
+
+      <article class="step" id="paso-13">
+        <header class="step-head">
+          <span class="step-num">13</span>
+          <h2 class="step-title">The exile, the return, and the long silence</h2>
+        </header>
+        <p class="story">Even in a foreign land, God watches over his own: Daniel stays faithful, Esther is saved by an unseen hand. Then a remnant returns and rebuilds the temple and the walls. But the people are still waiting. Malachi closes the Old Testament with a promise, a messenger will come to prepare the way, and then 400 years of silence fall. All creation holds its breath, waiting for the King.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Daniel, delivered from the pit, and Jonah, in the belly of the fish, are signs of the One who would conquer death on the third day. The messenger promised by Malachi is John the Baptist, who would prepare the way of the Lord. The 400 years of silence are the long eve before the dawn.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Daniel</em>, righteous and guiltless, sealed in the lions’ den only to come out alive, foreshadows the death and resurrection of Christ. <em>Esther</em>, who risks her life and intercedes before the king to save her people from death, reflects Christ, our intercessor who gives himself to save us. <em>Nehemiah</em>, who leaves the king’s court to rebuild the ruined city, reflects Christ, who leaves his glory to restore his people.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Daniel 1; 3; 6; Esther 1–10; Ezra 1; 3–10; Nehemiah 1–13; Zechariah 1; 8; Malachi 1–4.</em></p>
+      </article>
+
+      <article class="step" id="paso-14">
+        <header class="step-head">
+          <span class="step-num">14</span>
+          <h2 class="step-title">The King arrives: God with us</h2>
+        </header>
+        <p class="story">And then the silence breaks. Jesus is born, the King promised to Abraham and David, the offspring of the woman, the Servant announced by Isaiah. God with us steps into the story he himself authored. All the promises, all the covenants, all the shadows of the Old Testament begin to converge on a single person.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Here there is no longer shadow or figure: it is Christ himself. He is “Immanuel, God with us.” Every promise you have followed up to here is fulfilled in this child born in Bethlehem. The whole story has been leaning toward this moment.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p>No longer a type, but the reality: <em>Jesus</em>, in whom Adam, Isaac, Joseph, Moses, David, and the Servant of Isaiah converge. <em>John the Baptist</em> is the voice who prepares the way, the last prophet who points to the Lamb.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Matthew 1:18–2:23.</em></p>
+      </article>
+
+      <article class="step" id="paso-15">
+        <header class="step-head">
+          <span class="step-num">15</span>
+          <h2 class="step-title">The kingdom in person: the life of Jesus</h2>
+        </header>
+        <p class="story">Jesus teaches a righteousness that reaches the heart, not only the rules. He heals, forgives sins, welcomes the outcast, and reveals the heart of the Father who runs to embrace the lost child. In him, the kingdom of God becomes visible and tangible. He is not merely a teacher: he is the living fulfillment of all that was promised, walking toward the cross on purpose.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>In every miracle we see a flash of the restored world: the blind see, the dead live, the excluded are welcomed. When Jesus forgives sins, he does what only God can do. The Father who runs toward the prodigal son is the very heart of God revealed in Christ.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p>Here Christ is not foreshadowed but revealed: in the <em>Good Samaritan</em> he paints himself as the one who crosses the road to save the wounded enemy, and in the <em>Father who runs</em> toward the prodigal, he portrays the heart of God who comes out to meet us.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Matthew 5–7; 14:13-36; Mark 2:1-17; Luke 10:29-37; 11:1-4; 15:1-32; 19:28-48; John 3:1-21; 4:1-42; 11:1-44; 14:1-31.</em></p>
+      </article>
+
+      <article class="step" id="paso-16">
+        <header class="step-head">
+          <span class="step-num">16</span>
+          <h2 class="step-title">The Last Supper: the new covenant fulfilled</h2>
+        </header>
+        <p class="story">The night before he dies, Jesus takes the cup and says it is the new covenant in his blood. Here all the threads are tied together: the Passover lamb, the blood of atonement, Jeremiah’s promise of a renewed heart. What the Day of Atonement only pointed to, Jesus is about to fulfill once for all.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>This is the moment when all the shadows of the Old Testament become reality. The Passover lamb, the blood of atonement, the new covenant: everything converges in this cup. Jesus does not merely celebrate the Passover; he is the Passover.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Jesus himself</em>, who takes the place of the Passover lamb they were eating that night, reveals himself as the true Lamb whose blood seals the new covenant.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Luke 22:1-23 (the Last Supper and the new covenant, especially 22:20).</em></p>
+      </article>
+
+      <article class="step" id="paso-17">
+        <header class="step-head">
+          <span class="step-num">17</span>
+          <h2 class="step-title">The cross and the empty tomb: the heart of the gospel</h2>
+        </header>
+        <p class="story">Jesus dies bearing the sin we could not pay, and rises bodily on the third day. This is the turning point of the whole story. Paul will state it with total clarity in Romans: we are justified by faith, at peace with God, and nothing can separate us from his love. Because he rose, death is defeated. The promise of Genesis 3:15 has been fulfilled: the serpent’s head, crushed.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>Here everything is Christ. This is what the lamb, the temple, the sacrifices, and the prophets were pointing to. On the cross, the offspring of the woman takes the strike to the heel but crushes the serpent’s head. The empty tomb declares that the payment was accepted and death is defeated.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p>Here all the earlier types culminate: the <em>Lamb</em> (Step 5), the <em>High Priest</em> (Step 7), the <em>bronze serpent</em> lifted up (Step 8), and the <em>Suffering Servant</em> of Isaiah (Step 11) are fully fulfilled in Jesus crucified and risen.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>John 19:1–20:31; Romans 3:21-26; 5:1-11; 8:1-39; 1 Corinthians 15:1-58.</em></p>
+      </article>
+
+      <article class="step" id="paso-18">
+        <header class="step-head">
+          <span class="step-num">18</span>
+          <h2 class="step-title">The mission: the gospel to the nations</h2>
+        </header>
+        <p class="story">The risen King commissions his church, ascends to the Father, and pours out his Spirit at Pentecost. Now the promise made to Abraham, blessing to all the families of the earth, is fulfilled before our eyes: the gospel crosses every barrier. Even the church’s worst enemy, Saul, is transformed into its greatest missionary. Nothing stops the good news.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>The Spirit Jesus pours out is his own presence with us to the end of the world. The promise made to Abraham is fulfilled as the gospel goes out to the nations. Saul’s conversion shows there is no enemy so far off that the grace of Christ cannot reach.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p><em>Paul</em>, who no longer foreshadows Christ but preaches him, shows the transforming power of the gospel: the persecutor made an apostle embodies the very grace he proclaims.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Matthew 28:16-20; Acts 1:1-11; 2:1-47; 8:26-40; 9:1-31; 16:11-40.</em></p>
+      </article>
+
+      <article class="step" id="paso-19">
+        <header class="step-head">
+          <span class="step-num">19</span>
+          <h2 class="step-title">The life of God’s people while they wait</h2>
+        </header>
+        <p class="story">The letters teach the church to live this new reality: saved by grace, not by works; transformed by love; steadfast in hope. The whole story, from the beginning, has been received by faith, and we run the same race. God’s people now live between two comings: the King has already come, and the King will come again.</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>The whole Christian life is life in Christ: we die with him to the old self and rise with him to a new life. We do not strive to earn God’s love, but live from the love Christ has already won. The great cloud of witnesses in Hebrews 11 ran by faith looking toward Christ.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p>The <em>heroes of faith in Hebrews 11</em> (NT) (Abel, Abraham, Moses, and many more) are reviewed as a single cloud of witnesses who, each in their own way, lived looking toward the Christ who had not yet come.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Romans 12:1-21; 1 Corinthians 13:1-13; Ephesians 2:1-22; 6:10-20; Philippians 3:1–4:9; Colossians 3:1–4:1; 1 Thessalonians 4:1-18; Hebrews 11:1-40; James 1; 3; 1 Peter 1:3-25; 1 John 1:1–2:17.</em></p>
+      </article>
+
+      <article class="step" id="paso-20">
+        <header class="step-head">
+          <span class="step-num">20</span>
+          <h2 class="step-title">The victory: all things made new</h2>
+        </header>
+        <p class="story">And at last, the King returns. Evil is judged and defeated forever, and God makes a new heaven and a new earth, where he dwells with his people face to face, with no more tears, no more death. The story ends where it began, God dwelling with his people, only now forever, and far better. “I am the Alpha and the Omega, the Beginning and the End.”</p>
+        <div class="christ-box">
+          <span class="box-label">How it reflects Christ</span>
+          <p>The one who returns is the same Lamb who was slain, now crowned as King of kings. The serpent of Step 2 is finally destroyed; the curse is undone; the garden of Step 1 returns as a garden-city where God dwells with us forever. Christ is the Alpha and the Omega.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Characters who reflect Christ</span>
+          <p>No more types or shadows: <em>Christ himself</em> appears as the slain Lamb and the King of kings, the Bridegroom joined forever to his people. All the earlier figures find here their final fulfillment.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Scripture references:</span> <em>Revelation 19–22.</em></p>
+      </article>
+
+    <div class="closing">“I am the Alpha and the Omega, the Beginning and the End.” — Revelation 22:13</div>
+  </main>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Top">↑</button>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+    var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+    var backTop = document.getElementById('backTop');
+    var sidebar = document.getElementById('sidebar');
+    var overlay = document.getElementById('overlay');
+    var menuBtn = document.getElementById('menuBtn');
+
+    // Scroll-spy: highlight active nav item
+    var byId = {};
+    links.forEach(function(l){ byId[l.getAttribute('data-step')] = l; });
+
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var n = e.target.id.replace('paso-','');
+          links.forEach(function(l){ l.classList.remove('active'); });
+          if(byId[n]) byId[n].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold:0 });
+    steps.forEach(function(s){ observer.observe(s); });
+
+    // Close mobile menu after click
+    links.forEach(function(l){
+      l.addEventListener('click', function(){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+      });
+    });
+
+    // Back-to-top visibility
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 600){ backTop.classList.add('show'); }
+      else{ backTop.classList.remove('show'); }
+    });
+    backTop.addEventListener('click', function(){
+      window.scrollTo({ top:0, behavior:'smooth' });
+    });
+
+    // Mobile menu
+    menuBtn.addEventListener('click', function(){
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('show');
+    });
+    overlay.addEventListener('click', function(){
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Plan de Dios de Principio a Fin</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+
+  :root{
+    --green-deep:#3f6b52;
+    --green-mid:#6e9c7e;
+    --green-soft:#d8e8da;
+    --green-paper:#eef5ec;
+    --green-paper2:#e3efe0;
+    --rose-bg:#f7e3e7;
+    --rose-border:#e6b9c4;
+    --rose-deep:#b56678;
+    --char-bg:#eef3e8;
+    --char-border:#bcd2b0;
+    --char-deep:#4f7a54;
+    --ink:#33403a;
+    --ink-soft:#5c6b62;
+    --gold:#b89b54;
+    --shadow:rgba(63,107,82,.12);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Spectral',Georgia,serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, var(--green-paper2), transparent),
+      linear-gradient(160deg,#f3f8f1 0%, #eaf3e8 100%);
+    line-height:1.7;
+    font-weight:400;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- Layout ---------- */
+  .wrap{display:flex;min-height:100vh;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:320px;
+    flex:0 0 320px;
+    position:sticky;
+    top:0;
+    align-self:flex-start;
+    height:100vh;
+    overflow-y:auto;
+    background:linear-gradient(180deg,var(--green-deep),#365b46);
+    color:#eaf3ea;
+    padding:0;
+    box-shadow:4px 0 24px var(--shadow);
+  }
+  .side-head{
+    padding:30px 26px 22px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    position:sticky;top:0;
+    background:linear-gradient(180deg,var(--green-deep),#3a6149);
+    z-index:2;
+  }
+  .side-church{
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:#bcd9c2;
+    margin-bottom:10px;
+  }
+  .side-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;
+    font-weight:600;
+    line-height:1.25;
+    margin:0 0 4px;
+    color:#fff;
+  }
+  .side-sub{
+    font-size:.82rem;
+    color:#c9e0cd;
+    font-style:italic;
+    line-height:1.4;
+  }
+  .side-nav-label{
+    padding:18px 26px 8px;
+    font-family:'Cormorant Garamond',serif;
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-size:.68rem;
+    color:#a9cdb0;
+  }
+  nav ul{list-style:none;margin:0;padding:0 14px 24px;}
+  nav li{margin:1px 0;}
+  nav a{
+    display:flex;align-items:baseline;gap:12px;
+    padding:9px 12px;border-radius:9px;
+    transition:background .25s,transform .25s;
+    color:#dcebdd;
+  }
+  nav a:hover{background:rgba(255,255,255,.10);transform:translateX(3px);}
+  nav a.active{
+    background:rgba(255,255,255,.16);
+    color:#fff;
+  }
+  nav a.active .nav-num{background:var(--gold);color:#3a2f12;border-color:var(--gold);}
+  .nav-num{
+    flex:0 0 auto;
+    width:25px;height:25px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;font-weight:600;font-size:.82rem;
+    border:1px solid rgba(255,255,255,.32);
+    color:#cfe6d3;
+  }
+  .nav-text{font-size:.86rem;line-height:1.3;}
+
+  .side-foot{padding:6px 26px 30px;}
+  .side-foot a{
+    display:inline-block;margin-top:8px;
+    font-size:.8rem;letter-spacing:.06em;
+    border-bottom:1px solid rgba(255,255,255,.3);
+    padding-bottom:1px;color:#d6ead8;
+  }
+  .side-foot a:hover{color:#fff;border-color:#fff;}
+  .side-foot .sep{color:rgba(255,255,255,.3);margin:0 8px;}
+
+  /* ---------- Content ---------- */
+  .content{
+    flex:1 1 auto;
+    max-width:820px;
+    margin:0 auto;
+    padding:64px 64px 120px;
+  }
+
+  .doc-hero{margin-bottom:54px;}
+  .hero-church{
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:.34em;text-transform:uppercase;
+    font-size:.78rem;color:var(--green-mid);margin-bottom:18px;
+  }
+  .hero-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:3.3rem;line-height:1.05;font-weight:600;
+    color:var(--green-deep);margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .hero-sub{
+    font-size:1.18rem;font-style:italic;color:var(--ink-soft);
+    font-weight:300;margin:0;
+  }
+  .hero-rule{
+    width:72px;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--gold),transparent);
+    margin:26px 0 0;
+  }
+
+  .intro-card{
+    background:rgba(255,255,255,.6);
+    border:1px solid var(--green-soft);
+    border-left:4px solid var(--green-mid);
+    border-radius:12px;
+    padding:24px 28px;
+    margin-bottom:22px;
+    box-shadow:0 6px 20px var(--shadow);
+  }
+  .intro-card h3, .note-card h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.3rem;color:var(--green-deep);
+    margin:0 0 8px;font-weight:600;
+  }
+  .intro-card p, .note-card p{margin:0;color:var(--ink-soft);}
+  .note-card{
+    background:var(--green-paper);
+    border:1px dashed var(--char-border);
+    border-radius:12px;padding:18px 24px;margin-bottom:8px;
+  }
+  .note-card p{font-size:.94rem;}
+
+  /* ---------- Step ---------- */
+  .step{
+    padding:46px 0 8px;
+    border-top:1px solid var(--green-soft);
+    scroll-margin-top:24px;
+  }
+  .step:first-of-type{border-top:none;}
+  .step-head{display:flex;align-items:baseline;gap:18px;margin-bottom:20px;}
+  .step-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.6rem;font-weight:600;
+    color:var(--green-soft);
+    line-height:1;flex:0 0 auto;
+    -webkit-text-stroke:1px var(--green-mid);
+  }
+  .step-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.95rem;font-weight:600;line-height:1.12;
+    color:var(--green-deep);margin:0;
+  }
+  .story{font-size:1.08rem;margin:0 0 22px;color:var(--ink);}
+
+  .box-label{
+    display:inline-block;
+    font-family:'Cormorant Garamond',serif;
+    text-transform:uppercase;letter-spacing:.16em;
+    font-size:.74rem;font-weight:600;margin-bottom:6px;
+  }
+
+  /* Rosa: cómo refleja a Cristo */
+  .christ-box{
+    background:var(--rose-bg);
+    border:1px solid var(--rose-border);
+    border-radius:13px;
+    padding:18px 24px;margin:0 0 16px;
+    box-shadow:0 4px 16px rgba(181,102,120,.10);
+  }
+  .christ-box .box-label{color:var(--rose-deep);}
+  .christ-box p{margin:0;color:#5a3540;}
+
+  /* Verde: personajes */
+  .char-box{
+    background:var(--char-bg);
+    border:1px solid var(--char-border);
+    border-radius:13px;
+    padding:18px 24px;margin:0 0 16px;
+    box-shadow:0 4px 16px var(--shadow);
+  }
+  .char-box .box-label{color:var(--char-deep);}
+  .char-box p{margin:0;color:#3d5740;}
+  .char-box em, .story em, .christ-box em{font-style:italic;}
+  .char-box em{font-weight:500;color:var(--green-deep);font-style:normal;}
+
+  .refs{
+    font-size:.96rem;color:var(--ink-soft);margin:4px 0 0;
+    padding-left:14px;border-left:2px solid var(--gold);
+  }
+  .refs-label{
+    font-family:'Cormorant Garamond',serif;
+    text-transform:uppercase;letter-spacing:.12em;
+    font-size:.72rem;color:var(--gold);font-style:normal;
+  }
+  .refs em{font-style:italic;color:var(--green-deep);}
+
+  .closing{
+    margin-top:64px;padding-top:34px;
+    border-top:1px solid var(--green-soft);
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;font-style:italic;
+    color:var(--green-deep);
+  }
+
+  .back-top{
+    position:fixed;right:26px;bottom:26px;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--green-deep);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px var(--shadow);
+    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+    font-size:1.1rem;cursor:pointer;border:none;
+  }
+  .back-top.show{opacity:1;pointer-events:auto;}
+  .back-top:hover{transform:translateY(-3px);}
+
+  /* Mobile menu toggle */
+  .menu-btn{
+    display:none;
+    position:fixed;top:14px;left:14px;z-index:40;
+    background:var(--green-deep);color:#fff;border:none;
+    width:46px;height:46px;border-radius:11px;
+    font-size:1.3rem;cursor:pointer;box-shadow:0 4px 14px var(--shadow);
+  }
+  .overlay{display:none;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .content{padding:48px 40px 100px;}
+    .hero-title{font-size:2.6rem;}
+  }
+  @media (max-width:760px){
+    .menu-btn{display:flex;align-items:center;justify-content:center;}
+    .sidebar{
+      position:fixed;top:0;left:0;z-index:50;
+      transform:translateX(-100%);transition:transform .32s ease;
+      width:300px;flex-basis:300px;
+    }
+    .sidebar.open{transform:translateX(0);}
+    .overlay.show{
+      display:block;position:fixed;inset:0;z-index:45;
+      background:rgba(40,60,48,.45);
+    }
+    .content{padding:74px 22px 90px;max-width:100%;}
+    .hero-title{font-size:2.15rem;}
+    .step-title{font-size:1.55rem;}
+    .step-num{font-size:2rem;}
+    .christ-box,.char-box{padding:16px 18px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<div class="overlay" id="overlay"></div>
+
+<div class="wrap">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <div class="side-title">El Plan de Dios de Principio a Fin</div>
+      <div class="side-sub">Un recorrido en 20 pasos por la historia de la Biblia</div>
+    </div>
+    <div class="side-nav-label">Los 20 pasos</div>
+    <nav>
+      <ul>
+        <li><a href="#paso-1" data-step="1"><span class="nav-num">1</span><span class="nav-text">En el principio: un mundo bueno</span></a></li>
+        <li><a href="#paso-2" data-step="2"><span class="nav-num">2</span><span class="nav-text">La fractura: el pecado entra al mundo</span></a></li>
+        <li><a href="#paso-3" data-step="3"><span class="nav-num">3</span><span class="nav-text">La promesa toma forma: el llamado de Abraham</span></a></li>
+        <li><a href="#paso-4" data-step="4"><span class="nav-num">4</span><span class="nav-text">Una familia guardada por gracia</span></a></li>
+        <li><a href="#paso-5" data-step="5"><span class="nav-num">5</span><span class="nav-text">El rescate: la Pascua y el Éxodo</span></a></li>
+        <li><a href="#paso-6" data-step="6"><span class="nav-num">6</span><span class="nav-text">El pacto en el Sinaí: cómo vivir con un Dios santo</span></a></li>
+        <li><a href="#paso-7" data-step="7"><span class="nav-num">7</span><span class="nav-text">La necesidad de expiación</span></a></li>
+        <li><a href="#paso-8" data-step="8"><span class="nav-num">8</span><span class="nav-text">La tierra prometida y los jueces</span></a></li>
+        <li><a href="#paso-9" data-step="9"><span class="nav-num">9</span><span class="nav-text">El pacto con David: un trono para siempre</span></a></li>
+        <li><a href="#paso-10" data-step="10"><span class="nav-num">10</span><span class="nav-text">La gloria y la grieta: el templo y el reino dividido</span></a></li>
+        <li><a href="#paso-11" data-step="11"><span class="nav-num">11</span><span class="nav-text">Las voces de los profetas</span></a></li>
+        <li><a href="#paso-12" data-step="12"><span class="nav-num">12</span><span class="nav-text">Un nuevo pacto prometido</span></a></li>
+        <li><a href="#paso-13" data-step="13"><span class="nav-num">13</span><span class="nav-text">El exilio, el regreso y el largo silencio</span></a></li>
+        <li><a href="#paso-14" data-step="14"><span class="nav-num">14</span><span class="nav-text">El Rey llega: Dios con nosotros</span></a></li>
+        <li><a href="#paso-15" data-step="15"><span class="nav-num">15</span><span class="nav-text">El reino en persona: la vida de Jesús</span></a></li>
+        <li><a href="#paso-16" data-step="16"><span class="nav-num">16</span><span class="nav-text">La Última Cena: el nuevo pacto cumplido</span></a></li>
+        <li><a href="#paso-17" data-step="17"><span class="nav-num">17</span><span class="nav-text">La cruz y la tumba vacía: el corazón del evangelio</span></a></li>
+        <li><a href="#paso-18" data-step="18"><span class="nav-num">18</span><span class="nav-text">La misión: el evangelio a las naciones</span></a></li>
+        <li><a href="#paso-19" data-step="19"><span class="nav-num">19</span><span class="nav-text">La vida del pueblo de Dios mientras espera</span></a></li>
+        <li><a href="#paso-20" data-step="20"><span class="nav-num">20</span><span class="nav-text">La victoria: todo hecho nuevo</span></a></li>
+      </ul>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html">Inicio</a>
+      <span class="sep">·</span>
+      <a href="tour_en.html">English</a>
+    </div>
+  </aside>
+
+  <main class="content" id="content">
+    <div class="doc-hero">
+      <h1 class="hero-title">El Plan de Dios de Principio a Fin</h1>
+      <p class="hero-sub">Un recorrido en 20 pasos por la historia de la Biblia</p>
+      <div class="hero-rule"></div>
+    </div>
+
+    <div class="intro-card">
+      <h3>Antes de empezar</h3>
+      <p>Este recorrido te lleva por toda la historia de la Biblia en 20 pasos, desde la creación hasta la victoria final. Cada paso conecta con el siguiente: una sola historia que Dios ha contado de principio a fin. En cada paso encontrarás el relato, cómo refleja a Cristo, los personajes que lo prefiguran y las citas bíblicas.</p>
+    </div>
+    <div class="note-card">
+      <h3>Sobre los personajes</h3>
+      <p>Las figuras marcadas con (NT) son señaladas explícitamente como reflejos de Cristo en el propio Nuevo Testamento. Las demás son analogías legítimas y antiguas, pero interpretativas: ayudan a ver el carácter de Cristo sin que la Escritura las llame “tipos” de forma directa.</p>
+    </div>
+
+
+      <article class="step" id="paso-1">
+        <header class="step-head">
+          <span class="step-num">01</span>
+          <h2 class="step-title">En el principio: un mundo bueno</h2>
+        </header>
+        <p class="story">Dios crea el cielo y la tierra, y todo es bueno. Forma al ser humano a su propia imagen y lo coloca en un jardín, no como esclavo sino como hijo, para vivir en relación con Él. La historia no comienza con caos ni con miedo, sino con orden, bendición y cercanía: Dios habitando con su pueblo. Guarda esa imagen, porque es hacia ella que toda la historia regresará al final.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Todo fue creado por Él y para Él; Cristo es la Palabra por la cual el mundo vino a existir. El primer Adán fue puesto sobre un mundo bueno y lo perdió; Cristo viene como el “último Adán” para recuperar lo que se perdió. La imagen de Dios en la que fuimos hechos se ve plena en Jesús, la imagen del Dios invisible.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Adán</em> (NT), cabeza de la humanidad, anticipa por contraste al “último Adán”: donde el primero cayó, Cristo obedece y nos representa.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Génesis 1–2.</em></p>
+      </article>
+
+      <article class="step" id="paso-2">
+        <header class="step-head">
+          <span class="step-num">02</span>
+          <h2 class="step-title">La fractura: el pecado entra al mundo</h2>
+        </header>
+        <p class="story">Pero el ser humano no confía en su Creador. Escucha la voz de la serpiente, desobedece, y todo se rompe: la relación con Dios, entre las personas, y con la creación misma. Sin embargo, en medio de la maldición, Dios pronuncia la primera promesa de rescate: un descendiente de la mujer aplastará la cabeza de la serpiente. Desde ese instante, toda la Biblia es la historia de cómo Dios cumple esa promesa.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Aquí está la primera promesa del evangelio. El “descendiente de la mujer” que aplastaría la cabeza de la serpiente es Jesús; en la cruz Él pisó a la muerte y al maligno, recibiendo Él mismo el golpe en el talón.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Abel</em> (NT), el justo cuya sangre inocente fue derramada, prefigura a Cristo, cuya sangre “habla mejor” pidiendo perdón en lugar de venganza.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Génesis 3–4 (especialmente 3:15).</em></p>
+      </article>
+
+      <article class="step" id="paso-3">
+        <header class="step-head">
+          <span class="step-num">03</span>
+          <h2 class="step-title">La promesa toma forma: el llamado de Abraham</h2>
+        </header>
+        <p class="story">La humanidad se hunde más en el orgullo y la violencia, hasta dispersarse en Babel. Entonces Dios escoge a un hombre, Abraham, y le hace un pacto: de él saldrá una nación, una tierra, y por medio de su descendencia serán benditas todas las familias de la tierra. Aquí Dios estrecha su plan: rescatará al mundo entero a través de una sola familia. El rescatador prometido vendrá de esta línea.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>La promesa de que todas las familias de la tierra serían bendecidas se cumple en Jesús, el descendiente de Abraham. Mientras Babel dispersó a los pueblos por orgullo, Cristo los reúne por gracia. La fe de Abraham es el mismo camino por el que nosotros somos salvos.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Melquisedec</em> (NT), rey y sacerdote que bendice a Abraham, prefigura a Cristo, nuestro Rey-Sacerdote eterno. <em>Noé</em>, por quien Dios rescata a una familia a través del juicio, anticipa al Salvador que nos libra del juicio final. El <em>ángel del Señor</em>, que aparece a lo largo del Antiguo Testamento (a Abraham, a Jacob, a Moisés en la zarza), es visto por muchos como el Cristo pre-encarnado, Dios haciéndose presente y visible.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Génesis 6–9; 11:1-8 (Noé y Babel); Génesis 12:1-8; 14:18-20; 15–16; 18:1-15 (el pacto con Abraham y Melquisedec).</em></p>
+      </article>
+
+      <article class="step" id="paso-4">
+        <header class="step-head">
+          <span class="step-num">04</span>
+          <h2 class="step-title">Una familia guardada por gracia</h2>
+        </header>
+        <p class="story">La promesa pasa por Isaac, Jacob y José: hombres imperfectos, engañadores, quebrantados. Y sin embargo Dios sostiene su pacto, no por los méritos de ellos sino por su fidelidad. Lo que otros hacen para mal, Dios lo encamina para bien. La familia sobrevive el hambre y termina en Egipto, donde crecerá hasta convertirse en un pueblo.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Isaac, el hijo amado llevado al monte para ser sacrificado y luego devuelto, prefigura al Padre que sí entregaría a su propio Hijo. José, traicionado por los suyos y luego exaltado para salvarlos, es un retrato vivo de Jesús.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Isaac</em>, el hijo amado ofrecido en el monte, anticipa al Hijo entregado por el Padre. <em>José</em>, vendido por sus hermanos, humillado injustamente y luego exaltado para salvar de la muerte a quienes lo rechazaron, es uno de los reflejos más claros de Cristo en todo el Antiguo Testamento.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Génesis 21–22 (Isaac); 25:19-34; 27–30:1-24; 32:22-31 (Jacob); 37; 39–41 (José); 42–47 (la familia reunida); Job 1–2; 42.</em></p>
+      </article>
+
+      <article class="step" id="paso-5">
+        <header class="step-head">
+          <span class="step-num">05</span>
+          <h2 class="step-title">El rescate: la Pascua y el Éxodo</h2>
+        </header>
+        <p class="story">El pueblo cae en esclavitud, y Dios levanta a Moisés. Con la sangre de un cordero, la muerte pasa de largo sobre las casas de Israel, y Dios abre el mar para sacarlos de Egipto. Este rescate, la sangre que cubre y el pueblo que es liberado, se convierte en el patrón de toda redención. Recuérdalo bien: el evangelio dirá un día que Cristo es nuestro Cordero.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Jesús es el Cordero de Dios que quita el pecado del mundo. Su sangre hace que el juicio pase de largo sobre nosotros. Como Moisés sacó al pueblo de Egipto, Cristo nos saca de la esclavitud del pecado en un Éxodo mayor.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p>El <em>cordero pascual</em> (NT), cuya sangre libra de la muerte, es llamado directamente “Cristo, nuestra Pascua”. <em>Moisés</em> (NT), libertador, mediador y profeta, prefigura a Jesús, el Profeta y Mediador definitivo; y como intercesor que pide a Dios ser borrado del libro con tal de salvar al pueblo, refleja al que sí se entregó por nosotros.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Éxodo 1 (esclavitud); 2–4 (Moisés); 11–12; 13:17-14 (la Pascua y el mar); 32:30-32 (Moisés intercede).</em></p>
+      </article>
+
+      <article class="step" id="paso-6">
+        <header class="step-head">
+          <span class="step-num">06</span>
+          <h2 class="step-title">El pacto en el Sinaí: cómo vivir con un Dios santo</h2>
+        </header>
+        <p class="story">Libre del cautiverio, el pueblo se encuentra con Dios en el monte Sinaí. Allí recibe la Ley, los Diez Mandamientos, que definen cómo es la vida junto a un Dios santo. El pacto mosaico no es una carga arbitraria: es la forma de un pueblo que pertenece a Dios. Pero pronto se hará evidente que el corazón humano no puede cumplirlo.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>La Ley nos muestra cuánto nos quedamos cortos. Jesús es el único que la cumplió perfectamente, en nuestro lugar, y ofrece su obediencia como un regalo para quienes confían en Él. La Ley nos lleva a Cristo como nuestra única esperanza.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Moisés como mediador del pacto</em> (NT) sube al monte a interceder por el pueblo culpable, anticipando a Cristo, mediador de un pacto mejor con su propia sangre.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Éxodo 19–20; 24.</em></p>
+      </article>
+
+      <article class="step" id="paso-7">
+        <header class="step-head">
+          <span class="step-num">07</span>
+          <h2 class="step-title">La necesidad de expiación</h2>
+        </header>
+        <p class="story">Dios diseña un tabernáculo para habitar entre pecadores, y un sistema de sacrificios para tratar el pecado. El Día de la Expiación lo enseña con claridad: el pecado cuesta sangre. Toda esta sangre derramada no es el final, sino una sombra, una pregunta que espera respuesta. ¿Habrá un día un sacrificio definitivo? El sistema entero apunta hacia adelante, hacia la cruz.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Cada sacrificio señalaba al sacrificio real. Jesús es a la vez el sacerdote perfecto y el cordero perfecto: entró una sola vez, con su propia sangre, y logró lo que la sangre de animales nunca pudo. El tabernáculo, donde Dios habitaba entre su pueblo, anticipa a Jesús, que habitó entre nosotros.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Aarón, el sumo sacerdote</em> (NT), que entra al Lugar Santísimo a presentar la sangre por el pueblo, es una sombra del Gran Sumo Sacerdote que se ofrece a sí mismo de una vez para siempre.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Éxodo 25–27; Levítico 16 (el Día de la Expiación).</em></p>
+      </article>
+
+      <article class="step" id="paso-8">
+        <header class="step-head">
+          <span class="step-num">08</span>
+          <h2 class="step-title">La tierra prometida y los jueces</h2>
+        </header>
+        <p class="story">Bajo Josué, el pueblo entra en la tierra. Pero la conquista queda incompleta, y comienza un ciclo angustioso: pecado, sufrimiento, clamor, rescate… y otra vez pecado. Los jueces salvan temporalmente, pero el problema es más profundo de lo que cualquier líder humano puede resolver. El pueblo necesita algo más que un libertador pasajero. Necesita un rey, y al final, un Rey perfecto.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Josué (la forma hebrea de “Jesús”) lleva al pueblo al descanso de la tierra prometida, pero ese descanso fue incompleto; Jesús nos lleva al descanso verdadero y eterno. Cada juez que rescata temporalmente despierta el anhelo de un Libertador definitivo.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p>La <em>serpiente de bronce</em> (NT), levantada para que todo el que mire viva, es aplicada por Jesús mismo a su crucifixión. <em>Josué</em>, que comparte el nombre de Jesús y conduce al pueblo a su herencia, anticipa al que nos lleva al descanso eterno. <em>Débora</em>, jueza y libertadora en un tiempo oscuro, refleja a Cristo como líder que salva y restaura. <em>Sansón</em>, que en su muerte, con los brazos extendidos, derrota a más enemigos que en toda su vida, anticipa la victoria que Cristo logra a través de su propia muerte. <em>Rut</em> y <em>Booz</em>, el pariente-redentor que paga el precio para rescatar a la extranjera, juntos prefiguran a Cristo, nuestro Redentor.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Números 21:4-9 (la serpiente de bronce); 1; 11–14; Deuteronomio 1–31; Josué 1–19; Jueces 3; 4–5 (Débora); 6–7; 13–16 (Sansón); Rut 1–4; 1 Samuel 1–4.</em></p>
+      </article>
+
+      <article class="step" id="paso-9">
+        <header class="step-head">
+          <span class="step-num">09</span>
+          <h2 class="step-title">El pacto con David: un trono para siempre</h2>
+        </header>
+        <p class="story">Dios escoge a David, un hombre conforme a su corazón, y le hace una promesa asombrosa: de su linaje vendrá un Rey cuyo trono permanecerá para siempre. Aquí la promesa se estrecha aún más: el rescatador será descendiente de David. Y sin embargo, hasta el mejor rey peca; David mismo cae. La promesa de un trono eterno no podrá cumplirse en un hombre común.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>La promesa de un trono eterno solo puede cumplirse en alguien que viva para siempre: Jesús, el Hijo de David, el Rey cuyo reino no tendrá fin. La caída del mismo David deja claro que ni siquiera el mejor rey humano basta; hacía falta un Rey sin pecado.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>David</em>, el pastor ungido que vence al gigante y se convierte en rey, prefigura al verdadero Buen Pastor y Rey ungido que derrota a nuestro mayor enemigo. <em>Jonatán</em>, que se despoja de su manto y de su derecho al trono por amor a David, refleja el amor que se entrega y renuncia a sí mismo. <em>Samuel</em>, profeta y sacerdote fiel que unge al rey, refleja a Cristo en su fidelidad para señalar al Ungido.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>1 Samuel 8–10 (Saúl); 15–20 (David, Goliat y Jonatán); 2 Samuel 7; 11–12 (el pacto davídico y la caída); Salmos 1; 8; 16; 27; 51; 63; 84; 139.</em></p>
+      </article>
+
+      <article class="step" id="paso-10">
+        <header class="step-head">
+          <span class="step-num">10</span>
+          <h2 class="step-title">La gloria y la grieta: el templo y el reino dividido</h2>
+        </header>
+        <p class="story">Salomón edifica un templo glorioso, y la presencia de Dios entre su pueblo alcanza su punto más alto. Pero su corazón se desvía hacia los ídolos, y tras él el reino se parte en dos. La sabiduría misma cae ante la idolatría. Empieza un largo y doloroso declive: el pueblo prometido se aleja del Dios que lo rescató.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>El templo era el lugar donde Dios habitaba con su pueblo. Jesús se llamó a sí mismo el templo: en Él, Dios y el hombre se encuentran de verdad. La sabiduría de Salomón, que al final falló, apunta a Cristo, en quien están escondidos todos los tesoros de la sabiduría, una sabiduría que nunca cae.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Salomón</em>, el rey de paz y sabiduría que edifica la casa de Dios, prefigura al verdadero Rey de paz y a la Sabiduría de Dios encarnada, que edifica un templo eterno: su pueblo.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>1 Reyes 2–3; 6; 8–11 (Salomón y el templo); Eclesiastés 1; 3; 12:9-14; Proverbios 10; 1 Reyes 12; 14:21-31 (el reino dividido).</em></p>
+      </article>
+
+      <article class="step" id="paso-11">
+        <header class="step-head">
+          <span class="step-num">11</span>
+          <h2 class="step-title">Las voces de los profetas</h2>
+        </header>
+        <p class="story">Mientras el reino se desmorona, Dios envía profetas. Confrontan la idolatría y la injusticia, anuncian juicio, pero también guardan una llama de esperanza. Entre todos, Isaías ofrece el atisbo más claro: vendrá un niño que será Dios fuerte, y un Siervo Sufriente que llevará el pecado de muchos. Por primera vez, el rostro del rescatador prometido se hace visible: salvará sufriendo en lugar de su pueblo.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Isaías 53 es como pararse al pie de la cruz siglos antes: el Siervo herido por nuestras rebeliones, callado como cordero. Cada profeta que clama “vuelvan a Dios” prepara el camino para Aquel que hace posible el regreso, cargando Él mismo el pecado que nos separaba.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Jonás</em> (NT), tres días en el vientre del pez antes de salir con vida, es la señal que el mismo Jesús aplicó a su muerte y resurrección. <em>Elías</em>, que confronta la idolatría y restaura corazones, anticipa el ministerio profético de Cristo. <em>Eliseo</em>, que multiplica el pan, limpia al leproso y resucita al niño, prefigura directamente los milagros de Jesús. <em>Oseas</em>, que se casa con una esposa infiel y la redime a precio, es un reflejo vivísimo del amor de Cristo por su pueblo adúltero.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>1 Reyes 18–19; 2 Reyes 2–4 (Elías y Eliseo); Jonás 1–4; Amós 5–6; Joel 2; Oseas 1–4; 2 Reyes 17; 2 Crónicas 14–16; 32; 34; Isaías 3; 8–9; 13; 53; Nahúm 1; Habacuc 1–2; Sofonías 1.</em></p>
+      </article>
+
+      <article class="step" id="paso-12">
+        <header class="step-head">
+          <span class="step-num">12</span>
+          <h2 class="step-title">Un nuevo pacto prometido</h2>
+        </header>
+        <p class="story">El pueblo no escucha. El juicio cae: Jerusalén es destruida, el templo arrasado, el pueblo llevado al exilio. Es el punto más bajo de la historia. Y justo allí, en la oscuridad, Dios promete algo nuevo por medio de Jeremías: un nuevo pacto, donde su ley no estará grabada en piedra sino escrita en el corazón. El problema del corazón humano tendrá, al fin, una solución.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Este nuevo pacto es exactamente el que Jesús inauguró la noche de la Última Cena: esta copa es el nuevo pacto en mi sangre. Lo que la Ley grabada en piedra no pudo lograr, Cristo lo hace dándonos un corazón nuevo y su Espíritu.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Jeremías</em>, el “profeta llorón” que sufre con su pueblo mientras anuncia esperanza, refleja a Cristo, que lloró sobre Jerusalén y cargó el dolor de los suyos.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Jeremías 7; 11; 25; 31:31-34 (el nuevo pacto); 2 Crónicas 36; Jeremías 52; Ezequiel 11; 16:1-42; 20; Lamentaciones 1.</em></p>
+      </article>
+
+      <article class="step" id="paso-13">
+        <header class="step-head">
+          <span class="step-num">13</span>
+          <h2 class="step-title">El exilio, el regreso y el largo silencio</h2>
+        </header>
+        <p class="story">Aun en tierra extraña, Dios cuida a los suyos: Daniel permanece fiel, Ester es salvada por una mano invisible. Luego un remanente regresa y reconstruye el templo y los muros. Pero el pueblo todavía espera. Malaquías cierra el Antiguo Testamento con una promesa, un mensajero vendrá a preparar el camino, y luego caen 400 años de silencio. Toda la creación contiene el aliento, esperando al Rey.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Daniel, librado del foso, y Jonás, en el vientre del pez, son señales de Aquel que vencería la muerte al tercer día. El mensajero prometido por Malaquías es Juan el Bautista, que prepararía el camino del Señor. Los 400 años de silencio son la víspera larga antes del amanecer.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Daniel</em>, justo y sin culpa, sellado en el foso de los leones para salir con vida, prefigura la muerte y resurrección de Cristo. <em>Ester</em>, que arriesga su vida e intercede ante el rey para salvar a su pueblo de la muerte, refleja a Cristo, nuestro intercesor que se entrega para salvarnos. <em>Nehemías</em>, que deja la corte del rey para reconstruir la ciudad en ruinas, refleja a Cristo, que deja su gloria para restaurar a su pueblo.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Daniel 1; 3; 6; Ester 1–10; Esdras 1; 3–10; Nehemías 1–13; Zacarías 1; 8; Malaquías 1–4.</em></p>
+      </article>
+
+      <article class="step" id="paso-14">
+        <header class="step-head">
+          <span class="step-num">14</span>
+          <h2 class="step-title">El Rey llega: Dios con nosotros</h2>
+        </header>
+        <p class="story">Y entonces el silencio se rompe. Nace Jesús, el Rey prometido a Abraham y a David, el descendiente de la mujer, el Siervo anunciado por Isaías. Dios con nosotros entra en la historia que Él mismo escribió. Todas las promesas, todos los pactos, todas las sombras del Antiguo Testamento empiezan a converger en una sola persona.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Aquí ya no hay sombra ni figura: es Cristo mismo. Él es “Emanuel, Dios con nosotros”. Cada promesa que has seguido hasta aquí se cumple en este niño nacido en Belén. La historia entera se ha estado inclinando hacia este momento.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p>Ya no un tipo, sino la realidad: <em>Jesús</em>, en quien convergen Adán, Isaac, José, Moisés, David y el Siervo de Isaías. <em>Juan el Bautista</em> es la voz que prepara el camino, el último profeta que señala al Cordero.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Mateo 1:18–2:23.</em></p>
+      </article>
+
+      <article class="step" id="paso-15">
+        <header class="step-head">
+          <span class="step-num">15</span>
+          <h2 class="step-title">El reino en persona: la vida de Jesús</h2>
+        </header>
+        <p class="story">Jesús enseña una justicia que llega hasta el corazón, no solo a las reglas. Sana, perdona pecados, recibe a los marginados, y revela el corazón del Padre que corre a abrazar al hijo perdido. En Él, el reino de Dios se hace visible y tangible. No es solo un maestro: es el cumplimiento viviente de todo lo prometido, caminando hacia la cruz a propósito.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>En cada milagro vemos un destello del mundo restaurado: los ciegos ven, los muertos viven, los excluidos son recibidos. Cuando Jesús perdona pecados, hace lo que solo Dios puede hacer. El Padre que corre hacia el hijo pródigo es el corazón mismo de Dios revelado en Cristo.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p>Aquí Cristo no es prefigurado sino revelado: en el <em>Buen Samaritano</em> Él se pinta a sí mismo como el que cruza la calle para salvar al enemigo herido, y en el <em>Padre que corre</em> hacia el pródigo, retrata el corazón de Dios que sale a nuestro encuentro.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Mateo 5–7; 14:13-36; Marcos 2:1-17; Lucas 10:29-37; 11:1-4; 15:1-32; 19:28-48; Juan 3:1-21; 4:1-42; 11:1-44; 14:1-31.</em></p>
+      </article>
+
+      <article class="step" id="paso-16">
+        <header class="step-head">
+          <span class="step-num">16</span>
+          <h2 class="step-title">La Última Cena: el nuevo pacto cumplido</h2>
+        </header>
+        <p class="story">La noche antes de morir, Jesús toma la copa y dice que es el nuevo pacto en su sangre. Aquí se anudan todos los hilos: el cordero de la Pascua, la sangre de la expiación, la promesa de Jeremías de un corazón renovado. Lo que el Día de la Expiación solo señalaba, Jesús está a punto de cumplir de una vez para siempre.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Este es el momento en que todas las sombras del Antiguo Testamento se vuelven realidad. El cordero pascual, la sangre de la expiación, el nuevo pacto: todo converge en esta copa. Jesús no solo celebra la Pascua; Él es la Pascua.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Jesús mismo</em>, que toma el lugar del cordero pascual que comían esa noche, se revela como el verdadero Cordero cuya sangre sella el nuevo pacto.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Lucas 22:1-23 (la Última Cena y el nuevo pacto, especialmente 22:20).</em></p>
+      </article>
+
+      <article class="step" id="paso-17">
+        <header class="step-head">
+          <span class="step-num">17</span>
+          <h2 class="step-title">La cruz y la tumba vacía: el corazón del evangelio</h2>
+        </header>
+        <p class="story">Jesús muere cargando el pecado que nosotros no podíamos pagar, y resucita corporalmente al tercer día. Este es el giro de toda la historia. Pablo lo dirá con claridad total en Romanos: somos justificados por la fe, en paz con Dios, y nada podrá separarnos de su amor. Porque Él resucitó, la muerte está vencida. La promesa de Génesis 3:15 se ha cumplido: la cabeza de la serpiente, aplastada.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Aquí todo es Cristo. Esto es a lo que apuntaban el cordero, el templo, los sacrificios y los profetas. En la cruz, el descendiente de la mujer recibe el golpe en el talón pero aplasta la cabeza de la serpiente. La tumba vacía declara que el pago fue aceptado y la muerte, vencida.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p>Aquí culminan todos los tipos anteriores: el <em>Cordero</em> (Paso 5), el <em>Sumo Sacerdote</em> (Paso 7), la <em>serpiente de bronce</em> levantada (Paso 8) y el <em>Siervo Sufriente</em> de Isaías (Paso 11) se cumplen plenamente en Jesús crucificado y resucitado.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Juan 19:1–20:31; Romanos 3:21-26; 5:1-11; 8:1-39; 1 Corintios 15:1-58.</em></p>
+      </article>
+
+      <article class="step" id="paso-18">
+        <header class="step-head">
+          <span class="step-num">18</span>
+          <h2 class="step-title">La misión: el evangelio a las naciones</h2>
+        </header>
+        <p class="story">El Rey resucitado comisiona a su iglesia, asciende al Padre, y derrama su Espíritu en Pentecostés. Ahora la promesa hecha a Abraham, bendición a todas las familias de la tierra, se cumple ante nuestros ojos: el evangelio cruza toda barrera. Hasta el peor enemigo de la iglesia, Saulo, es transformado en su mayor misionero. Nada detiene la buena noticia.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>El Espíritu que Jesús derrama es su propia presencia con nosotros hasta el fin del mundo. La promesa hecha a Abraham se cumple cuando el evangelio sale a las naciones. La conversión de Saulo muestra que no hay enemigo tan lejano que la gracia de Cristo no pueda alcanzar.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p><em>Pablo</em>, que ya no prefigura a Cristo sino que lo predica, muestra el poder transformador del evangelio: el perseguidor hecho apóstol encarna la gracia que él mismo anuncia.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Mateo 28:16-20; Hechos 1:1-11; 2:1-47; 8:26-40; 9:1-31; 16:11-40.</em></p>
+      </article>
+
+      <article class="step" id="paso-19">
+        <header class="step-head">
+          <span class="step-num">19</span>
+          <h2 class="step-title">La vida del pueblo de Dios mientras espera</h2>
+        </header>
+        <p class="story">Las cartas enseñan a la iglesia a vivir esta nueva realidad: salvados por gracia, no por obras; transformados por el amor; firmes en la esperanza. Toda la historia, desde el principio, se ha recibido por fe, y nosotros corremos la misma carrera. El pueblo de Dios vive ahora entre dos venidas: el Rey ya vino, y el Rey volverá.</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>Toda la vida cristiana es vida en Cristo: morimos con Él al viejo yo y resucitamos a una vida nueva. No nos esforzamos para ganar el amor de Dios, sino que vivimos desde el amor que Cristo ya ganó. La gran nube de testigos de Hebreos 11 corrió por fe mirando hacia Cristo.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p>Los <em>héroes de la fe de Hebreos 11</em> (NT) (Abel, Abraham, Moisés y muchos más) son repasados como una sola nube de testigos que, cada uno a su manera, vivió mirando hacia el Cristo que aún no había venido.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Romanos 12:1-21; 1 Corintios 13:1-13; Efesios 2:1-22; 6:10-20; Filipenses 3:1–4:9; Colosenses 3:1–4:1; 1 Tesalonicenses 4:1-18; Hebreos 11:1-40; Santiago 1; 3; 1 Pedro 1:3-25; 1 Juan 1:1–2:17.</em></p>
+      </article>
+
+      <article class="step" id="paso-20">
+        <header class="step-head">
+          <span class="step-num">20</span>
+          <h2 class="step-title">La victoria: todo hecho nuevo</h2>
+        </header>
+        <p class="story">Y al fin, el Rey regresa. El mal es juzgado y derrotado para siempre, y Dios hace un cielo nuevo y una tierra nueva, donde habita con su pueblo cara a cara, sin más lágrimas, sin más muerte. La historia termina donde comenzó, Dios morando con su pueblo, solo que ahora para siempre, y mucho mejor. “Yo soy el Alfa y la Omega, el principio y el fin.”</p>
+        <div class="christ-box">
+          <span class="box-label">Cómo refleja a Cristo</span>
+          <p>El que regresa es el mismo Cordero que fue inmolado, ahora coronado como Rey de reyes. La serpiente del Paso 2 es finalmente destruida; la maldición es deshecha; el jardín del Paso 1 regresa como una ciudad-jardín donde Dios habita con nosotros para siempre. Cristo es el Alfa y la Omega.</p>
+        </div>
+        <div class="char-box">
+          <span class="box-label">Personajes que reflejan a Cristo</span>
+          <p>Ya no hay tipos ni sombras: <em>Cristo mismo</em> aparece como el Cordero inmolado y el Rey de reyes, el Esposo que se une para siempre a su pueblo. Todas las figuras anteriores encuentran aquí su cumplimiento final.</p>
+        </div>
+        <p class="refs"><span class="refs-label">Citas bíblicas:</span> <em>Apocalipsis 19–22.</em></p>
+      </article>
+
+    <div class="closing">“Yo soy el Alfa y la Omega, el principio y el fin.” — Apocalipsis 22:13</div>
+  </main>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Top">↑</button>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+    var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+    var backTop = document.getElementById('backTop');
+    var sidebar = document.getElementById('sidebar');
+    var overlay = document.getElementById('overlay');
+    var menuBtn = document.getElementById('menuBtn');
+
+    // Scroll-spy: highlight active nav item
+    var byId = {};
+    links.forEach(function(l){ byId[l.getAttribute('data-step')] = l; });
+
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var n = e.target.id.replace('paso-','');
+          links.forEach(function(l){ l.classList.remove('active'); });
+          if(byId[n]) byId[n].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold:0 });
+    steps.forEach(function(s){ observer.observe(s); });
+
+    // Close mobile menu after click
+    links.forEach(function(l){
+      l.addEventListener('click', function(){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+      });
+    });
+
+    // Back-to-top visibility
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 600){ backTop.classList.add('show'); }
+      else{ backTop.classList.remove('show'); }
+    });
+    backTop.addEventListener('click', function(){
+      window.scrollTo({ top:0, behavior:'smooth' });
+    });
+
+    // Mobile menu
+    menuBtn.addEventListener('click', function(){
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('show');
+    });
+    overlay.addEventListener('click', function(){
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+  })();
+</script>
+</body>
+</html>
